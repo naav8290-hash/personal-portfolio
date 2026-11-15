@@ -1,11 +1,15 @@
 <?php
 
 return [
+    'static_export' => false,
+
+    'site_url' => env('PORTFOLIO_SITE_URL', 'https://vnai.my.id'),
+
     'meta' => [
         'title' => 'Vina Nuraini — Pelajar RPL & Creative Enthusiast',
         'description' => 'Portofolio Vina Nuraini, pelajar Rekayasa Perangkat Lunak (RPL) di SMKN 3 Banjar yang sedang mempelajari pengembangan web, desain antarmuka, dan multimedia.',
         'og_description' => 'Portofolio pribadi Vina Nuraini: proses belajar, latihan, dan kemampuan yang sedang dikembangkan di bidang web, desain, dan multimedia.',
-        'updated' => '2026-11-13',
+        'updated' => '2026-11-15',
     ],
 
     'schema' => [

@@ -23,6 +23,7 @@ body {
   font-size: var(--fs-body);
   line-height: 1.7;
   font-weight: 400;
+  color-scheme: dark;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -191,6 +192,75 @@ html.js [data-reveal] {
 html.js [data-reveal].is-visible {
   opacity: 1;
   transform: none;
+}
+
+/* ---------------------------------------------------------
+   Page furniture: frame, side rail, crop marks
+   --------------------------------------------------------- */
+.page-frame {
+  position: fixed;
+  inset: var(--frame-inset);
+  z-index: 90;
+  pointer-events: none;
+  border: 1px solid rgba(243, 239, 231, 0.1);
+}
+
+.page-frame::before,
+.page-frame::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 1px solid rgba(243, 239, 231, 0.34);
+}
+
+.page-frame::before {
+  top: -5px;
+  left: -5px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.page-frame::after {
+  right: -5px;
+  bottom: -5px;
+  border-top: 0;
+  border-left: 0;
+}
+
+.page-rail {
+  position: fixed;
+  top: 50%;
+  right: calc(var(--frame-inset) + 16px);
+  z-index: 80;
+  display: none;
+  align-items: center;
+  gap: 16px;
+  color: var(--c-gray);
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.page-rail b {
+  color: var(--c-rose);
+  font-weight: 400;
+}
+
+@media (min-width: 1280px) {
+  .page-rail {
+    display: flex;
+  }
+}
+
+@media (max-width: 899px) {
+  .page-frame {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -2,7 +2,7 @@
   <div class="container">
     <header class="section-head" data-reveal>
       <span class="section-numeral" aria-hidden="true">03</span>
-      <p class="section-kicker">Keahlian</p>
+      <p class="section-kicker">Keahlian<span class="section-folio" aria-hidden="true">03 / 05</span></p>
       <h2 class="section-title" id="skills-title">Things I Can<br><em>Work With.</em></h2>
       <p class="section-intro">
         Beberapa alat dan teknologi yang pernah saya gunakan selama belajar dan

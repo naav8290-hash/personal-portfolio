@@ -1,0 +1,5 @@
+# Cloudflare Pages project
+# Docs: https://developers.cloudflare.com/pages/configuration/wrangler-configuration/
+name = "vina-nuraini"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-15"

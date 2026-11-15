@@ -2,7 +2,7 @@
   <div class="container">
     <header class="section-head" data-reveal>
       <span class="section-numeral" aria-hidden="true">05</span>
-      <p class="section-kicker">Kontak</p>
+      <p class="section-kicker">Kontak<span class="section-folio" aria-hidden="true">05 / 05</span></p>
       <h2 class="section-title" id="contact-title">Let's Get<br><em>in Touch!</em></h2>
       <p class="section-intro">
         Jika ada pertanyaan, ingin berdiskusi, atau tertarik pada bidang yang saya
@@ -79,10 +79,17 @@
         @if (! empty($contact['placeholder']) && filled($contact['note'] ?? null))
           <p class="contact-note">{{ $contact['note'] }}</p>
         @endif
+        <p class="contact-seal" aria-hidden="true">
+          <span>Terbuka</span>
+          <span>untuk belajar bersama</span>
+        </p>
       </div>
 
       <form class="contact-form" data-contact-form novalidate data-reveal style="--reveal-delay: 0.08s">
-        <p class="form-kicker">Formulir Pesan</p>
+        <div class="form-head">
+          <p class="form-kicker">Formulir Pesan</p>
+          <span class="form-ref" aria-hidden="true">Lembar 05 / A</span>
+        </div>
         <div class="form-row">
           <div class="field">
             <label for="contact-name">Nama <span class="req" aria-hidden="true">*</span></label>

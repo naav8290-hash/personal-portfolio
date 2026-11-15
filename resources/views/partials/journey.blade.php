@@ -2,7 +2,7 @@
   <div class="container">
     <header class="section-head" data-reveal>
       <span class="section-numeral" aria-hidden="true">02</span>
-      <p class="section-kicker">Belajar</p>
+      <p class="section-kicker">Belajar<span class="section-folio" aria-hidden="true">02 / 05</span></p>
       <h2 class="section-title" id="journey-title">My Learning<br><em>Journey.</em></h2>
       <p class="section-intro">
         Proses belajar yang saya jalani sejauh ini, dari dasar pemrograman hingga

@@ -2,7 +2,7 @@
   <div class="container">
     <header class="section-head" data-reveal>
       <span class="section-numeral" aria-hidden="true">04</span>
-      <p class="section-kicker">Proyek</p>
+      <p class="section-kicker">Proyek<span class="section-folio" aria-hidden="true">04 / 05</span></p>
       <h2 class="section-title" id="projects-title">Project<br><em>Gallery.</em></h2>
       <p class="section-intro">
         Beberapa proyek dan kegiatan yang pernah saya kerjakan, dari pengembangan web
@@ -39,6 +39,9 @@
               loading="{{ $loop->first ? 'eager' : 'lazy' }}"
               decoding="async"
             >
+            <span class="project-media-plate" aria-hidden="true">
+              <span>{{ $project['category'] }}</span>
+            </span>
             <span class="project-arrow" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
                 <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.4"/>

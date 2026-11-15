@@ -24,11 +24,14 @@
 
   <div class="container footer-colophon">
     <p>Situs pribadi — Laravel &amp; Blade</p>
-    <p>Tipografi Manrope &amp; Playfair Display</p>
+    <p>Tipografi Fraunces, Manrope &amp; JetBrains Mono</p>
+    <p class="footer-edition">Edisi 2026 · Banjar</p>
   </div>
 
   <div class="container footer-bottom">
     <p>Terima kasih telah berkunjung.</p>
     <p>© <span data-year>2026</span> Vina Nuraini. All rights reserved.</p>
   </div>
+
+  <p class="footer-ghost" aria-hidden="true">Nuraini</p>
 </footer>

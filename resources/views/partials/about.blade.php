@@ -2,7 +2,7 @@
   <div class="container">
     <header class="section-head" data-reveal>
       <span class="section-numeral" aria-hidden="true">01</span>
-      <p class="section-kicker">Tentang</p>
+      <p class="section-kicker">Tentang<span class="section-folio" aria-hidden="true">01 / 05</span></p>
       <h2 class="section-title" id="about-title">Tentang<br><em>saya.</em></h2>
       <p class="section-intro">
         Ringkasan singkat tentang latar pendidikan, minat, dan kemampuan yang sedang saya kembangkan.
@@ -13,8 +13,8 @@
       <figure class="about-media" data-reveal>
         <div class="media-frame">
           <img
-            src="{{ asset('assets/img/vina-900.webp') }}"
-            srcset="{{ asset('assets/img/vina-480.webp') }} 480w, {{ asset('assets/img/vina-900.webp') }} 900w"
+            src="{{ site_asset('assets/img/vina-900.webp') }}"
+            srcset="{{ site_asset('assets/img/vina-480.webp') }} 480w, {{ site_asset('assets/img/vina-900.webp') }} 900w"
             sizes="(min-width: 1024px) 40vw, 100vw"
             alt="Potret Vina Nuraini"
             width="900"
@@ -23,9 +23,14 @@
             decoding="async"
           >
           <span class="media-tag" aria-hidden="true">Plat 01</span>
+          <span class="about-stamp" aria-hidden="true">
+            <span>Arsip Pribadi</span>
+            <span>Banjar · 2026</span>
+          </span>
         </div>
         <figcaption>
           <span>Vina Nuraini</span>
+          <span aria-hidden="true">Plat 01</span>
         </figcaption>
       </figure>
 
@@ -51,6 +56,7 @@
 
         <blockquote class="pullquote">
           Fokus saya saat ini adalah belajar secara bertahap dan memperbaiki hasil kerja.
+          <cite>Catatan pribadi</cite>
         </blockquote>
 
         <div class="about-facts">

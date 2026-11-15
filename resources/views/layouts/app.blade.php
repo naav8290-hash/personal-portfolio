@@ -12,7 +12,8 @@
   <title>@yield('title', $meta['title'])</title>
   <meta name="description" content="{{ $meta['description'] }}">
   <meta name="author" content="Vina Nuraini">
-  <meta name="theme-color" content="#101010">
+  <meta name="theme-color" content="#131010">
+  <meta name="color-scheme" content="dark">
   @hasSection('robots')
     <meta name="robots" content="@yield('robots')">
   @endif
@@ -35,15 +36,16 @@
   <meta name="twitter:description" content="{{ $meta['og_description'] }}">
   <meta name="twitter:image" content="{{ asset('assets/img/og-image.png') }}">
 
-  <link rel="icon" href="{{ asset('assets/favicon.svg') }}" type="image/svg+xml">
-  <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
-  <link rel="apple-touch-icon" href="{{ asset('assets/img/apple-touch-icon.png') }}">
+  <link rel="icon" href="{{ site_asset('assets/favicon.svg') }}" type="image/svg+xml">
+  <link rel="icon" href="{{ site_asset('favicon.ico') }}" sizes="any">
+  <link rel="apple-touch-icon" href="{{ site_asset('assets/img/apple-touch-icon.png') }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&amp;family=JetBrains+Mono:wght@400&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ versioned_asset('assets/css/tokens.css') }}">
   <link rel="stylesheet" href="{{ versioned_asset('assets/css/base.css') }}">
   <link rel="stylesheet" href="{{ versioned_asset('assets/css/layout.css') }}">
+  <link rel="stylesheet" href="{{ versioned_asset('assets/css/editorial.css') }}">
   <script>document.documentElement.classList.add('js');</script>
 
   @if (request()->routeIs('portfolio'))
@@ -72,6 +74,11 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Lewati ke konten</a>
+  <div class="page-frame" aria-hidden="true"></div>
+  <div class="page-rail" aria-hidden="true">
+    <span data-rail-section>Beranda</span>
+    <b data-rail-index>01 / 05</b>
+  </div>
 
   @include('partials.header')
   @include('partials.mobile-menu')

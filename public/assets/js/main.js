@@ -10,6 +10,9 @@
   const mobileLinks = Array.from(document.querySelectorAll("[data-mobile-link]"));
   const sections = Array.from(document.querySelectorAll("[data-section]"));
   const navProgress = document.querySelector("[data-nav-progress]");
+  const railSection = document.querySelector("[data-rail-section]");
+  const railIndex = document.querySelector("[data-rail-index]");
+  const railTotal = String(navLinks.length).padStart(2, "0");
 
   /* Header state -------------------------------------------------- */
   function updateHeaderState() {
@@ -22,10 +25,13 @@
 
   /* Active section indicator -------------------------------------- */
   function setActiveSection(id) {
-    navLinks.forEach((link) => {
+    let currentIndex = -1;
+
+    navLinks.forEach((link, index) => {
       const isActive = link.getAttribute("href") === `#${id}`;
       link.classList.toggle("is-active", isActive);
       if (isActive) {
+        currentIndex = index;
         link.setAttribute("aria-current", "location");
       } else {
         link.removeAttribute("aria-current");
@@ -35,6 +41,19 @@
     mobileLinks.forEach((link) => {
       link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
     });
+
+    if (railSection && currentIndex >= 0) {
+      railSection.textContent = configNavLabel(navLinks[currentIndex]);
+    }
+
+    if (railIndex && currentIndex >= 0) {
+      railIndex.textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${railTotal}`;
+    }
+  }
+
+  function configNavLabel(link) {
+    const label = link ? link.querySelector(".nav-label") : null;
+    return label ? label.textContent.trim() : "Beranda";
   }
 
   function updateActiveSection() {
@@ -114,6 +133,12 @@
 
     mobileLinks.forEach((link) => {
       link.addEventListener("click", () => closeMenu(false));
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!document.body.classList.contains("menu-open")) return;
+      if (mobileMenu.contains(event.target) || menuToggle.contains(event.target)) return;
+      closeMenu(false);
     });
 
     document.addEventListener("keydown", (event) => {

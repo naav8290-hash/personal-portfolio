@@ -17,8 +17,8 @@ class PortfolioController extends Controller
             ->map(function (array $project): array {
                 $relative = $project['image'];
 
-                $project['image'] = asset($relative);
-                $project['image_webp'] = asset($this->webpVariant($relative, 1280) ?? $relative);
+                $project['image'] = site_asset($relative);
+                $project['image_webp'] = site_asset($this->webpVariant($relative, 1280) ?? $relative);
                 $project['image_srcset'] = $this->srcset($relative);
 
                 return $project;
@@ -46,7 +46,7 @@ class PortfolioController extends Controller
         foreach (self::WEBP_WIDTHS as $width) {
             $variant = $this->webpVariant($relative, $width);
             if ($variant !== null) {
-                $candidates[] = asset($variant).' '.$width.'w';
+                $candidates[] = site_asset($variant).' '.$width.'w';
             }
         }
 

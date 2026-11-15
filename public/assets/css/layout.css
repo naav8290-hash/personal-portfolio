@@ -204,31 +204,39 @@ body.menu-open .menu-toggle-icon span:last-child {
   transform: translateY(-3px) rotate(-45deg);
 }
 
-/* Mobile menu */
+/* Mobile menu — panel ringkas di bawah header */
 .mobile-menu {
   position: fixed;
-  inset: 0;
+  top: var(--nav-h);
+  right: 0;
+  left: 0;
   z-index: var(--z-menu);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 40px;
-  padding-top: calc(var(--nav-h) + 20px);
-  padding-bottom: max(28px, env(safe-area-inset-bottom));
+  max-height: calc(100dvh - var(--nav-h));
+  padding-top: 6px;
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
   background: var(--c-ink);
+  border-bottom: 1px solid var(--line-dark);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.46);
   overflow-y: auto;
+  overscroll-behavior: contain;
   visibility: hidden;
-  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
   transition:
-    transform 0.55s var(--ease-out),
-    visibility 0s linear 0.55s;
+    opacity 0.28s var(--ease-soft),
+    transform 0.28s var(--ease-out),
+    visibility 0s linear 0.28s;
 }
 
 body.menu-open .mobile-menu {
   visibility: visible;
-  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
   transition:
-    transform 0.55s var(--ease-out),
+    opacity 0.28s var(--ease-soft),
+    transform 0.28s var(--ease-out),
     visibility 0s;
 }
 
@@ -236,7 +244,7 @@ body.menu-open .mobile-menu {
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-bottom: 18px;
+  margin-bottom: 12px;
   color: var(--c-gray);
   font-size: var(--fs-label);
   letter-spacing: 0.3em;
@@ -260,13 +268,14 @@ body.menu-open .mobile-menu {
 
 .mobile-nav a {
   display: flex;
-  align-items: baseline;
-  gap: 18px;
-  padding: 15px 0;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 9px 0;
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 7.5vw, 2.4rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.1rem, 4.4vw, 1.3rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   color: var(--c-gray);
   transition:
     color var(--dur-fast) var(--ease-soft),
@@ -275,13 +284,13 @@ body.menu-open .mobile-menu {
 
 .mobile-nav a:hover,
 .mobile-nav a.is-active {
-  padding-left: 10px;
+  padding-left: 8px;
   color: var(--c-paper);
 }
 
 .mobile-nav a:focus-visible {
   outline: none;
-  padding-left: 10px;
+  padding-left: 8px;
   background: rgba(245, 243, 240, 0.055);
   box-shadow: inset 2px 0 0 var(--c-maroon);
   color: var(--c-paper);
@@ -311,13 +320,14 @@ body.menu-open .mobile-menu {
 .mobile-menu-footer {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding-top: 20px;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 14px;
   border-top: 1px solid var(--line-dark);
 }
 
 .mobile-email {
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   color: var(--c-paper-soft);
   letter-spacing: 0.04em;
 }
@@ -325,8 +335,8 @@ body.menu-open .mobile-menu {
 .mobile-socials {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
-  font-size: 0.62rem;
+  gap: 16px;
+  font-size: 0.58rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--c-gray);
@@ -356,7 +366,7 @@ body.menu-open .mobile-menu {
   grid-area: num;
   align-self: start;
   padding-top: 1px;
-  color: var(--c-maroon);
+  color: var(--c-rose);
   font-family: var(--font-display);
   font-size: clamp(2.7rem, 11vw, 3.8rem);
   font-style: italic;
@@ -545,6 +555,10 @@ body.menu-open .mobile-menu {
 .hero {
   position: relative;
   padding-top: calc(var(--nav-h) + clamp(20px, 3vw, 34px));
+  background:
+    radial-gradient(120% 82% at 6% -12%, rgba(100, 28, 43, 0.55) 0%, rgba(100, 28, 43, 0) 58%),
+    radial-gradient(78% 58% at 98% -4%, rgba(245, 243, 240, 0.12) 0%, rgba(245, 243, 240, 0) 56%),
+    linear-gradient(180deg, #2b2124 0%, #1e1819 48%, var(--c-ink) 100%);
   overflow: hidden;
 }
 
@@ -655,7 +669,7 @@ body.menu-open .mobile-menu {
 .hero-desc {
   max-width: 44ch;
   margin-top: clamp(20px, 3vw, 28px);
-  color: var(--c-paper-soft);
+  color: rgba(245, 243, 240, 0.82);
   font-size: clamp(0.98rem, 1.15vw, 1.06rem);
   line-height: 1.8;
 }
@@ -679,7 +693,7 @@ body.menu-open .mobile-menu {
   grid-template-rows: 1fr auto;
   aspect-ratio: 3 / 4;
   border: 1px solid var(--line-dark-strong);
-  background: #170a0e;
+  background: linear-gradient(158deg, #2a181d 0%, #1b0f13 58%, #160a0d 100%);
 }
 
 .plate-rail {
@@ -1012,7 +1026,7 @@ body.menu-open .mobile-menu {
 }
 
 .journey-period {
-  color: var(--c-maroon);
+  color: var(--c-rose);
   font-size: 0.58rem;
   font-weight: 600;
   letter-spacing: 0.24em;
@@ -1058,7 +1072,7 @@ body.menu-open .mobile-menu {
 }
 
 .skill-num {
-  color: var(--c-maroon);
+  color: var(--c-rose);
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 4vw, 1.9rem);
   font-style: italic;
@@ -1479,15 +1493,16 @@ body.menu-open .mobile-menu {
    Project dialog
    --------------------------------------------------------- */
 .project-modal {
-  --modal-media-h: clamp(260px, 40vh, 360px);
+  --modal-media-h: clamp(180px, 34dvh, 300px);
+  --modal-max-h: min(calc(100dvh - 32px), 86dvh);
   --media-ratio: 1.6;
   width: clamp(
-    min(calc(100% - 32px), 480px),
+    min(calc(100% - 32px), 360px),
     calc(var(--modal-media-h) * var(--media-ratio)),
-    min(calc(100% - 32px), 820px)
+    min(calc(100% - 32px), 680px)
   );
   max-width: none;
-  max-height: calc(100dvh - 32px);
+  max-height: var(--modal-max-h);
   margin: auto;
   padding: 0;
   border: 0;
@@ -1514,7 +1529,7 @@ body.menu-open .mobile-menu {
 
 .modal-panel {
   position: relative;
-  max-height: calc(100dvh - 32px);
+  max-height: var(--modal-max-h);
   overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--c-paper);
@@ -1558,23 +1573,25 @@ body.menu-open .mobile-menu {
 }
 
 .modal-media {
+  display: grid;
+  place-items: center;
   min-width: 0;
   background: #1a0a0f;
 }
 
 .modal-media img {
   display: block;
-  width: 100%;
+  width: min(100%, calc(var(--modal-media-h) * var(--media-ratio)));
   height: auto;
+  max-height: var(--modal-media-h);
   object-fit: contain;
-  aspect-ratio: var(--media-ratio);
 }
 
 .modal-body {
   min-width: 0;
   max-width: 680px;
   margin-inline: auto;
-  padding: clamp(24px, 3vw, 36px);
+  padding: clamp(22px, 3vw, 32px);
 }
 
 .modal-meta {
@@ -1604,20 +1621,20 @@ body.menu-open .mobile-menu {
 }
 
 .modal-desc {
-  margin-top: 16px;
+  margin-top: 14px;
   color: var(--c-ink-soft);
-  font-size: 0.94rem;
-  line-height: 1.8;
+  font-size: 0.92rem;
+  line-height: 1.75;
 }
 
 .modal-section {
-  margin-top: clamp(24px, 3vw, 34px);
-  padding-top: 20px;
+  margin-top: clamp(20px, 2.6vw, 28px);
+  padding-top: 16px;
   border-top: 1px solid var(--line-light);
 }
 
 .modal-section h3 {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   color: var(--c-maroon);
   font-size: 0.6rem;
   font-weight: 600;
@@ -2054,7 +2071,7 @@ body.menu-open .mobile-menu {
   margin-top: clamp(34px, 4vw, 48px);
   padding-top: 18px;
   border-top: 1px solid var(--line-dark);
-  color: rgba(245, 243, 240, 0.42);
+  color: rgba(245, 243, 240, 0.6);
   font-size: 0.56rem;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -2135,9 +2152,424 @@ body.menu-open .mobile-menu {
 /* ---------------------------------------------------------
    Responsive
    --------------------------------------------------------- */
-@media (max-width: 479px) {
+/* ---------------------------------------------------------
+   Mobile composition (≤ 639px)
+   Satu kolom, tetapi tetap terasa seperti halaman majalah:
+   kartu identitas ringkas, linimasa ber-rel, dan gambar utama
+   yang keluar dari gutter.
+   --------------------------------------------------------- */
+@media (max-width: 639px) {
+  /* Hero ------------------------------------------------- */
+  .hero {
+    padding-top: calc(var(--nav-h) + 16px);
+  }
+
+  .hero::before {
+    background-size: calc(100% / 3) 100%;
+    opacity: 0.32;
+  }
+
+  .hero-masthead {
+    font-size: 0.52rem;
+    letter-spacing: 0.22em;
+  }
+
+  .hero-grid {
+    gap: 24px;
+    padding-top: 24px;
+  }
+
+  .hero-title {
+    line-height: 0.86;
+  }
+
+  .hero-title-last {
+    padding-left: 0.7em;
+  }
+
+  .hero-role {
+    gap: 6px 12px;
+    margin-top: 22px;
+    padding-top: 14px;
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+  }
+
+  .hero-role-line {
+    width: 22px;
+  }
+
+  .hero-desc {
+    margin-top: 18px;
+    font-size: 0.94rem;
+    line-height: 1.74;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 10px;
+    margin-top: 26px;
+  }
+
   .hero-actions .btn {
-    width: 100%;
+    width: auto;
+    min-height: 50px;
+    padding-inline: 12px;
+    gap: 8px;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+  }
+
+  .hero-actions .btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Kartu identitas: strip horizontal, bukan poster 3:4 */
+  .hero-plate {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "rail rail"
+      "mark caption";
+    aspect-ratio: auto;
+  }
+
+  .plate-rail {
+    grid-area: rail;
+    grid-row: auto;
+    padding: 9px 14px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line-dark);
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .plate-mark {
+    grid-area: mark;
+    place-items: center start;
+    padding: 10px 16px 15px;
+    color: var(--c-rose);
+    font-size: 3.4rem;
+  }
+
+  .plate-mark::before {
+    display: none;
+  }
+
+  .plate-caption {
+    grid-area: caption;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 7px;
+    padding: 13px 16px;
+    border-top: 0;
+    border-left: 1px solid var(--line-dark);
+    font-size: 0.46rem;
+    text-align: right;
+  }
+
+  .hero-marquee {
+    margin-top: 28px;
+  }
+
+  .marquee-track span {
+    padding: 11px 18px;
+    font-size: 0.52rem;
+  }
+
+  /* Section heads ---------------------------------------- */
+  .section-head {
+    column-gap: 14px;
+    row-gap: 12px;
+    margin-bottom: 38px;
+  }
+
+  .section-numeral {
+    font-size: 2.75rem;
+  }
+
+  .section-kicker {
+    padding-bottom: 8px;
+    font-size: 0.58rem;
+    letter-spacing: 0.24em;
+  }
+
+  .section-intro {
+    padding-top: 13px;
+    font-size: 0.9rem;
+  }
+
+  /* About ------------------------------------------------ */
+  .about-grid {
+    gap: 30px;
+  }
+
+  .about-media {
+    position: relative;
+    margin-right: 12px;
+  }
+
+  /* Bingkai offset seperti cetakan foto */
+  .about-media::after {
+    content: "";
+    position: absolute;
+    inset: 0 -12px 0 12px;
+    border-right: 1px solid rgba(100, 28, 43, 0.45);
+    border-bottom: 1px solid rgba(100, 28, 43, 0.45);
+    pointer-events: none;
+  }
+
+  .about-lead {
+    font-size: 1.44rem;
+  }
+
+  .about-body p {
+    font-size: 0.93rem;
+    line-height: 1.8;
+  }
+
+  .pullquote {
+    margin-block: 26px 24px;
+    padding: 0 0 0 18px;
+    border-top: 0;
+    border-left: 2px solid var(--c-maroon);
+    font-size: 1.24rem;
+  }
+
+  .pullquote::before {
+    margin-bottom: -0.08em;
+    font-size: 2.5em;
+  }
+
+  .about-facts {
+    margin-top: 26px;
+  }
+
+  /* Journey: linimasa ber-rel ----------------------------- */
+  .journey-list {
+    margin-left: 4px;
+    border-top: 0;
+  }
+
+  .journey-item {
+    position: relative;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 6px 14px;
+    padding: 20px 0 26px 22px;
+    border-bottom: 0;
+  }
+
+  .journey-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--line-dark);
+  }
+
+  .journey-item:last-child::before {
+    bottom: auto;
+    height: 42px;
+  }
+
+  .journey-item::after {
+    content: "";
+    position: absolute;
+    left: -3.5px;
+    top: 10px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--c-rose);
+    box-shadow: 0 0 0 4px var(--c-ink);
+  }
+
+  .journey-period {
+    letter-spacing: 0.24em;
+  }
+
+  .journey-body p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  /* Skills ----------------------------------------------- */
+  .skill-row {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 4px 14px;
+    padding-block: 16px;
+  }
+
+  .skill-num {
+    font-size: 1.45rem;
+  }
+
+  .skill-row h3 {
+    font-size: 1.16rem;
+  }
+
+  .skill-items {
+    gap: 2px 16px;
+    margin-top: 4px;
+  }
+
+  .skill {
+    font-size: 0.78rem;
+  }
+
+  .skill-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Projects --------------------------------------------- */
+  .project-grid {
+    gap: 40px;
+  }
+
+  .project-plate {
+    margin-bottom: 10px;
+    font-size: 0.52rem;
+    letter-spacing: 0.2em;
+  }
+
+  /* Proyek unggulan keluar gutter agar terasa editorial */
+  .project-card--featured .project-media {
+    width: calc(100% + (var(--gutter) * 2));
+    margin-inline: calc(var(--gutter) * -1);
+    border-inline: 0;
+  }
+
+  .project-body {
+    gap: 9px;
+    margin-top: 14px;
+    padding-top: 13px;
+  }
+
+  .project-title {
+    font-size: 1.5rem;
+    line-height: 1.18;
+  }
+
+  .project-desc {
+    font-size: 0.88rem;
+    line-height: 1.68;
+  }
+
+  .project-actions {
+    gap: 8px 20px;
+  }
+
+  .project-detail-btn,
+  .project-ext {
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+  }
+
+  /* Tanda panah tetap terlihat tanpa hover */
+  .project-arrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Contact ---------------------------------------------- */
+  .contact-grid {
+    gap: 24px;
+  }
+
+  .contact-lead {
+    margin-bottom: 18px;
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
+  .contact-list a {
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 3px 10px;
+    padding: 11px 0;
+  }
+
+  .contact-num {
+    font-size: 1.02rem;
+  }
+
+  .contact-label {
+    font-size: 0.54rem;
+    letter-spacing: 0.18em;
+  }
+
+  .contact-value {
+    font-size: 0.98rem;
+  }
+
+  .contact-note {
+    margin-top: 12px;
+    font-size: 0.64rem;
+  }
+
+  .contact-form {
+    padding: 18px 16px 20px;
+    box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.18);
+  }
+
+  /* Formulir lebih ringkas: nama & email sebaris, kolom pesan
+     lebih pendek, dan jarak antar-field dirapatkan. */
+  .form-kicker {
+    margin-bottom: 14px;
+    font-size: 0.54rem;
+  }
+
+  .form-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 14px;
+  }
+
+  .field {
+    gap: 5px;
+    margin-bottom: 13px;
+  }
+
+  .field label {
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+  }
+
+  .field input,
+  .field textarea {
+    min-height: 42px;
+    padding: 8px 0;
+    font-size: 1rem;
+  }
+
+  .field textarea {
+    height: 86px;
+    min-height: 86px;
+  }
+
+  .form-submit {
+    min-height: 48px;
+    margin-top: 2px;
+  }
+
+  .form-note {
+    margin-top: 12px;
+    font-size: 0.64rem;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 359px) {
+  .hero-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -2153,6 +2585,14 @@ body.menu-open .mobile-menu {
 
   .hero-role em {
     font-size: 1.55em;
+  }
+}
+
+/* Perangkat sentuh tanpa hover: panah proyek selalu tampak */
+@media (hover: none) {
+  .project-arrow {
+    opacity: 1;
+    transform: none;
   }
 }
 
