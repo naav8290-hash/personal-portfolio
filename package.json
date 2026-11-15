@@ -6,7 +6,7 @@
         "build": "vite build",
         "dev": "vite",
         "export": "php artisan portfolio:export",
-        "deploy": "npm run export && wrangler pages deploy dist --project-name=vina-nuraini --branch=main"
+        "deploy": "npm run export && wrangler deploy"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",

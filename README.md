@@ -2,7 +2,7 @@
 
 Website portofolio pribadi **Vina Nuraini**, pelajar Rekayasa Perangkat Lunak (RPL) di SMKN 3 Banjar. Satu halaman berisi profil, proses belajar, keahlian, galeri proyek, dan kanal kontak.
 
-Situs ini **sepenuhnya statis saat dipublikasikan**. Laravel dipakai sebagai sumber konten dan mesin render, lalu hasilnya diekspor ke folder `dist/` untuk diunggah ke Cloudflare Pages. Tidak ada PHP, database, atau server yang perlu menyala di produksi.
+Situs ini **sepenuhnya statis saat dipublikasikan**. Laravel dipakai sebagai sumber konten dan mesin render, lalu hasilnya diekspor ke folder `dist/` dan diunggah sebagai **Cloudflare Workers Static Assets**. Tidak ada PHP, database, atau server yang perlu menyala di produksi.
 
 ## Teknologi
 
@@ -12,7 +12,7 @@ Situs ini **sepenuhnya statis saat dipublikasikan**. Laravel dipakai sebagai sum
 | Tampilan | CSS kustom berlapis (`tokens` → `base` → `layout` → `editorial`), JavaScript vanilla |
 | Tipografi | Fraunces (display), Manrope (body), JetBrains Mono (label) |
 | Aset | CSS/JS statis di `public/assets`, gambar WebP responsif |
-| Ekspor & hosting | Perintah `portfolio:export`, Cloudflare Pages, Wrangler |
+| Ekspor & hosting | Perintah `portfolio:export`, Cloudflare Workers Static Assets, Wrangler |
 | Pengujian | PHPUnit 12 |
 
 ## Fitur
@@ -24,7 +24,7 @@ Situs ini **sepenuhnya statis saat dipublikasikan**. Laravel dipakai sebagai sum
 - Formulir kontak yang memvalidasi input lalu menyiapkan pesan WhatsApp (tidak mengirim pesan otomatis).
 - Dukungan `prefers-reduced-motion` dan tautan "lewati ke konten".
 - SEO: meta Open Graph/Twitter Card, JSON-LD `Person`, `sitemap.xml`, `robots.txt`, dan halaman 404 kustom.
-- Header keamanan untuk Cloudflare Pages: CSP, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`.
+- Header keamanan untuk Cloudflare Workers: CSP, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`.
 - Gambar responsif: varian WebP 480/900 px (potret) dan 640/1280 px (proyek).
 
 ## Struktur Penting
@@ -38,7 +38,7 @@ resources/views/                                # layout, halaman, partial, 404,
 public/assets/css/                              # tokens.css, base.css, layout.css, editorial.css
 public/assets/js/                               # interaksi situs & dialog proyek
 deploy/_headers                                 # CSP, header keamanan, aturan cache Cloudflare
-wrangler.toml                                   # konfigurasi project Cloudflare Pages
+wrangler.toml                                   # konfigurasi Worker static assets + custom domain
 .github/workflows/deploy-cloudflare-pages.yml   # deploy otomatis dari branch main
 tests/Feature/PortfolioTest.php                 # pengujian halaman, sitemap, robots, 404, header
 ```
@@ -85,9 +85,9 @@ php -S 127.0.0.1:8090 -t dist
 
 > `dist/` diabaikan Git karena selalu dibuat ulang saat deploy.
 
-## Deploy ke Cloudflare Pages
+## Deploy ke Cloudflare Workers
 
-Domain produksi saat ini: **https://vnai.my.id** (project Pages `vina-nuraini`). Nilai default `PORTFOLIO_SITE_URL` dan workflow sudah memakai domain ini; ganti bila domain berubah.
+Domain produksi saat ini: **https://vnai.my.id** (Worker `vina-nuraini`). Custom domain diatur di `wrangler.toml`; Cloudflare membuat record DNS-nya otomatis lewat fitur **Domains & Routes**. Tidak perlu mengubah DNS secara manual.
 
 ### Opsi A — dari komputer (Wrangler)
 
@@ -96,7 +96,6 @@ Sekali saja:
 ```bash
 npm install
 npx wrangler login
-npx wrangler pages project create vina-nuraini --production-branch=main
 ```
 
 Setiap kali menerbitkan:
@@ -105,39 +104,47 @@ Setiap kali menerbitkan:
 npm run deploy
 ```
 
-`npm run deploy` menjalankan `php artisan portfolio:export` lalu `wrangler pages deploy dist`.
+`npm run deploy` menjalankan `php artisan portfolio:export` lalu `wrangler deploy`. Perintah itu mengunggah isi `dist/` sebagai static assets Worker dan memasang custom domain dari `[[routes]]` di `wrangler.toml`.
 
 ### Opsi B — otomatis dari GitHub Actions
 
-Workflow `.github/workflows/deploy-cloudflare-pages.yml` berjalan setiap push ke `main`.
+Workflow `.github/workflows/deploy-cloudflare-workers.yml` berjalan setiap push ke `main`.
 
-1. Buat API token Cloudflare dengan izin **Cloudflare Pages: Edit**.
+1. Buat API token Cloudflare dengan izin:
+   - **Workers Scripts: Edit**
+   - **Workers Routes: Edit**
+   - **Zone: Read** (untuk zona `vnai.my.id`)
 2. Di repositori GitHub, buka **Settings → Secrets and variables → Actions**:
    - Secret `CLOUDFLARE_API_TOKEN`
    - Secret `CLOUDFLARE_ACCOUNT_ID`
-   - Variable `PORTFOLIO_SITE_URL` — misalnya `https://domainkamu.com`
-   - Variable `CLOUDFLARE_PROJECT_NAME` — opsional, default `vina-nuraini`
+   - Variable `PORTFOLIO_SITE_URL` — misalnya `https://vnai.my.id`
 3. Push ke `main`, lalu pantau proses di tab **Actions**.
 
-### Domain Sendiri
+### Custom Domain (Domains & Routes)
 
-1. Buka **Cloudflare Dashboard → Workers & Pages → vina-nuraini → Custom domains**.
-2. Tambahkan domain atau subdomain, lalu ikuti instruksi DNS (otomatis bila domain sudah ada di akun Cloudflare yang sama).
-   Jika record belum dibuat otomatis, tambahkan di zona `vnai.my.id`:
+`wrangler.toml` sudah berisi:
 
-   | Type | Name | Target | Proxy |
-   | --- | --- | --- | --- |
-   | CNAME | `@` | `vina-nuraini.pages.dev` | Aktif (oranye) |
+```toml
+[[routes]]
+pattern = "vnai.my.id"
+custom_domain = true
+```
 
-   Untuk `www`, tambahkan CNAME `www` ke target yang sama, lalu daftarkan juga sebagai custom domain.
-3. Setelah domain aktif, ekspor ulang dengan domain tersebut agar canonical dan sitemap benar:
+Saat `wrangler deploy`, Cloudflare menambahkan domain tersebut ke **Workers & Pages → vina-nuraini → Settings → Domains & Routes** dan membuat record DNS yang diperlukan secara otomatis.
+
+Jika domain berubah:
+
+1. Ganti `pattern` pada `wrangler.toml`.
+2. Ekspor ulang dengan domain baru agar canonical, Open Graph, dan sitemap ikut berubah:
 
    ```bash
-   php artisan portfolio:export --url=https://domainkamu.com
+   php artisan portfolio:export --url=https://domainbaru.com
    npm run deploy
    ```
 
-4. Perbarui `PORTFOLIO_SITE_URL` di variabel Actions agar deploy berikutnya memakai domain final.
+3. Perbarui `PORTFOLIO_SITE_URL` di variabel Actions.
+
+> Untuk `www.domainbaru.com`, tambahkan blok `[[routes]]` kedua dengan `pattern = "www.domainbaru.com"` dan `custom_domain = true`.
 
 ## Mengubah Konten
 
