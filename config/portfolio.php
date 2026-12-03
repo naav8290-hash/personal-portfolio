@@ -141,7 +141,7 @@ return [
             'image' => 'assets/img/projects/bookingaja.png',
             'imageAlt' => 'Tampilan dashboard pengguna pada website BookingAja',
             'imageWidth' => 1600,
-            'imageHeight' => 766,
+            'imageHeight' => 900,
             'repo' => '',
             'demo' => '',
             'placeholder' => false,
