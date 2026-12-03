@@ -200,10 +200,6 @@
     const status = form.querySelector("[data-form-status]");
     const submitButton = form.querySelector("[data-submit-button]");
     const submitLabel = form.querySelector("[data-submit-label]");
-    const whatsappLink = document.querySelector('.contact-list a[href^="https://wa.me/"]');
-    const whatsappBase = whatsappLink
-      ? whatsappLink.getAttribute("href")
-      : "";
 
     const fields = {
       name: {
@@ -257,7 +253,7 @@
       });
     });
 
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (status) {
         status.classList.remove("is-visible");
@@ -292,23 +288,40 @@
       const message = fields.message.input.value.trim();
 
       const body = `Halo, saya ${name} (${email}).\n\nSubjek: ${subject}\n\n${message}`;
-      const whatsappUrl = `${whatsappBase}?text=${encodeURIComponent(body)}`;
-
-      if (submitLabel) submitLabel.textContent = "Membuka WhatsApp…";
+      if (submitLabel) submitLabel.textContent = "Menyalin…";
       if (submitButton) submitButton.disabled = true;
 
-      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(body);
+        } else {
+          const temporaryField = document.createElement("textarea");
+          temporaryField.value = body;
+          temporaryField.setAttribute("readonly", "");
+          temporaryField.style.position = "fixed";
+          temporaryField.style.opacity = "0";
+          document.body.appendChild(temporaryField);
+          temporaryField.select();
+          const copied = document.execCommand("copy");
+          temporaryField.remove();
+          if (!copied) throw new Error("Clipboard unavailable");
+        }
 
-      if (status) {
-        status.textContent =
-          "WhatsApp seharusnya terbuka di tab baru dengan pesan yang sudah disiapkan. Tidak ada pesan yang terkirim otomatis.";
-        status.classList.add("is-visible");
+        if (status) {
+          status.textContent = "Pesan disalin di perangkat ini. Tidak ada data yang dikirim atau disimpan oleh situs. Silakan tempelkan pesan melalui Instagram atau GitHub.";
+          status.classList.add("is-visible");
+        }
+      } catch (error) {
+        if (status) {
+          status.textContent = "Pesan belum bisa disalin. Coba lagi atau salin teks pesan secara manual.";
+          status.classList.add("is-visible");
+        }
       }
 
       window.setTimeout(() => {
-        if (submitLabel) submitLabel.textContent = "Kirim Pesan";
+        if (submitLabel) submitLabel.textContent = "Salin Pesan";
         if (submitButton) submitButton.disabled = false;
-      }, 2000);
+      }, 1000);
     });
   }
 

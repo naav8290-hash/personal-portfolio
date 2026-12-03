@@ -9,8 +9,8 @@ Situs ini **sepenuhnya statis saat dipublikasikan**. Laravel dipakai sebagai sum
 | Lapisan | Teknologi |
 | --- | --- |
 | Sumber konten & render | PHP 8.3, Laravel 13, Blade |
-| Tampilan | CSS kustom berlapis (`tokens` → `base` → `layout` → `editorial`), JavaScript vanilla |
-| Tipografi | Fraunces (display), Manrope (body), JetBrains Mono (label) |
+| Tampilan | CSS kustom berlapis (`tokens` → `base` → `layout` → `editorial` → `atelier` → `edisi-cetak`), JavaScript vanilla |
+| Tipografi | Cormorant Garamond & Fraunces (display), Manrope & Inter (body), JetBrains Mono (label) |
 | Aset | CSS/JS statis di `public/assets`, gambar WebP responsif |
 | Ekspor & hosting | Perintah `portfolio:export`, Cloudflare Workers Static Assets, Wrangler |
 | Pengujian | PHPUnit 12 |
@@ -19,6 +19,7 @@ Situs ini **sepenuhnya statis saat dipublikasikan**. Laravel dipakai sebagai sum
 
 - Halaman satu layar penuh dengan navigasi anchor, rail indeks seksi, dan penanda seksi aktif.
 - Bahasa visual *lembar specimen*: grid, crop mark, folio seksi, label mono, stempel arsip, dan tipografi variabel Fraunces.
+- Komposisi khas majalah cetak: broadsheet multi-kolom di desktop, tabloid satu kolom di seluler, dengan masthead, folio, dan garis tipis sebagai pemisah.
 - Galeri proyek dengan dialog detail (`<dialog>`) aksesibel; rasio media mengikuti foto asli.
 - Menu seluler ringkas dengan focus trap, `inert`, dan dukungan keyboard.
 - Formulir kontak yang memvalidasi input lalu menyiapkan pesan WhatsApp (tidak mengirim pesan otomatis).
@@ -35,11 +36,11 @@ app/Http/Controllers/PortfolioController.php    # merakit data halaman + varian 
 app/Support/helpers.php                         # site_asset() & versioned_asset()
 config/portfolio.php                            # seluruh konten: meta, nav, kontak, skills, journey, proyek
 resources/views/                                # layout, halaman, partial, 404, sitemap
-public/assets/css/                              # tokens.css, base.css, layout.css, editorial.css
+public/assets/css/                              # tokens, base, layout, editorial, atelier, edisi-cetak
 public/assets/js/                               # interaksi situs & dialog proyek
 deploy/_headers                                 # CSP, header keamanan, aturan cache Cloudflare
 wrangler.toml                                   # konfigurasi Worker static assets + custom domain
-.github/workflows/deploy-cloudflare-pages.yml   # deploy otomatis dari branch main
+.github/workflows/deploy-cloudflare-workers.yml # deploy otomatis dari branch main
 tests/Feature/PortfolioTest.php                 # pengujian halaman, sitemap, robots, 404, header
 ```
 

@@ -1,4 +1,4 @@
-<section class="section about" id="about" data-section data-theme="light" aria-labelledby="about-title">
+<section class="section about" id="about" data-section aria-labelledby="about-title">
   <div class="container">
     <header class="section-head" data-reveal>
       <span class="section-numeral" aria-hidden="true">01</span>
@@ -13,8 +13,8 @@
       <figure class="about-media" data-reveal>
         <div class="media-frame">
           <img
-            src="{{ site_asset('assets/img/vina-900.webp') }}"
-            srcset="{{ site_asset('assets/img/vina-480.webp') }} 480w, {{ site_asset('assets/img/vina-900.webp') }} 900w"
+            src="{{ versioned_asset('assets/img/vina-900.webp') }}"
+            srcset="{{ versioned_asset('assets/img/vina-480.webp') }} 480w, {{ versioned_asset('assets/img/vina-900.webp') }} 900w"
             sizes="(min-width: 1024px) 40vw, 100vw"
             alt="Potret Vina Nuraini"
             width="900"

@@ -4,7 +4,6 @@
  * Generate responsive WebP variants for the portfolio images.
  * Run once: php scripts/optimize-images.php
  */
-
 function makeVariant(string $source, int $width, int $quality = 82): void
 {
     $info = getimagesize($source);
@@ -44,6 +43,7 @@ $sources = [
     'public/assets/img/projects/access-internship.png' => [640, 1280],
     'public/assets/img/projects/bookingaja.png' => [640, 1280],
     'public/assets/img/projects/peterp-docs.png' => [640, 1280],
+    'public/assets/img/projects/apm.png' => [640, 1280],
 ];
 
 foreach ($sources as $source => $widths) {

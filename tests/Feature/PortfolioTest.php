@@ -17,7 +17,7 @@ class PortfolioTest extends TestCase
         $response->assertSee('Pelajar RPL');
         $response->assertSee('id="journey"', false);
 
-        $this->assertSame(6, substr_count($response->getContent(), 'class="nav-link'));
+        $this->assertSame(5, substr_count($response->getContent(), 'class="nav-link'));
     }
 
     public function test_sitemap_and_robots_are_available(): void
@@ -41,6 +41,8 @@ class PortfolioTest extends TestCase
         $response->assertOk();
         $response->assertSee('assets/img/vina-900.webp', false);
         $response->assertSee('assets/img/vina-480.webp', false);
+        $response->assertSee('assets/img/vina-cover-1152.webp', false);
+        $response->assertSee('assets/img/vina-cover-640.webp', false);
         $response->assertSee('assets/img/projects/access-internship-1280.webp', false);
         $response->assertSee('srcset=', false);
         $response->assertDontSee('akan ditambahkan', false);

@@ -384,7 +384,7 @@ body.menu-open .mobile-menu {
   color: var(--c-gray);
   font-size: var(--fs-label);
   font-weight: 600;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
@@ -401,8 +401,8 @@ body.menu-open .mobile-menu {
   font-family: var(--font-display);
   font-size: var(--fs-section);
   font-weight: 400;
-  letter-spacing: -0.035em;
-  line-height: 0.94;
+  letter-spacing: -0.028em;
+  line-height: 1;
   text-wrap: balance;
 }
 
@@ -619,8 +619,8 @@ body.menu-open .mobile-menu {
   font-family: var(--font-display);
   font-size: var(--fs-display);
   font-weight: 400;
-  line-height: 0.82;
-  letter-spacing: -0.045em;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
 }
 
 .hero-title > span {
@@ -628,7 +628,7 @@ body.menu-open .mobile-menu {
 }
 
 .hero-title-last {
-  padding-left: clamp(14px, 7vw, 112px);
+  padding-left: clamp(10px, 4.6vw, 76px);
 }
 
 .hero-title em {
@@ -653,7 +653,7 @@ body.menu-open .mobile-menu {
 .hero-role em {
   color: var(--c-paper);
   font-family: var(--font-display);
-  font-size: 1.65em;
+  font-size: 1.45em;
   font-weight: 400;
   font-style: italic;
   letter-spacing: 0;
@@ -684,7 +684,7 @@ body.menu-open .mobile-menu {
 .hero-visual {
   width: 100%;
   min-width: 0;
-  max-width: 360px;
+  max-width: 312px;
 }
 
 .hero-plate {
@@ -862,9 +862,9 @@ body.menu-open .mobile-menu {
   margin: 0.1em 0.14em 0 0;
   color: var(--c-maroon);
   font-family: var(--font-display);
-  font-size: 3.1em;
+  font-size: 2.5em;
   font-style: italic;
-  line-height: 0.78;
+  line-height: 0.8;
 }
 
 .about-body p {
@@ -898,7 +898,7 @@ body.menu-open .mobile-menu {
   margin-bottom: -0.14em;
   color: var(--c-maroon);
   font-family: var(--font-display);
-  font-size: 3.2em;
+  font-size: 2.2em;
   font-style: normal;
   line-height: 0.8;
 }
@@ -1067,7 +1067,7 @@ body.menu-open .mobile-menu {
   grid-template-columns: 46px minmax(0, 1fr);
   align-items: baseline;
   gap: 8px 16px;
-  padding-block: clamp(18px, 2.4vw, 26px);
+  padding-block: clamp(10px, 1.3vw, 14px);
   border-bottom: 1px solid var(--line-dark);
 }
 
@@ -1081,7 +1081,7 @@ body.menu-open .mobile-menu {
 
 .skill-row h3 {
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 1.8vw, 1.55rem);
+  font-size: clamp(1.2rem, 1.55vw, 1.4rem);
   line-height: 1.25;
 }
 
@@ -1089,7 +1089,7 @@ body.menu-open .mobile-menu {
   display: flex;
   flex-wrap: wrap;
   grid-column: 2;
-  gap: 6px 20px;
+  gap: 4px 18px;
   margin-top: 2px;
 }
 
@@ -1097,7 +1097,7 @@ body.menu-open .mobile-menu {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding-block: 3px;
+  padding-block: 2px;
   color: var(--c-paper-soft);
   font-size: 0.82rem;
   letter-spacing: 0.01em;
@@ -1128,13 +1128,36 @@ body.menu-open .mobile-menu {
 
 @media (min-width: 900px) {
   .skill-row {
-    grid-template-columns: 64px minmax(220px, 0.42fr) minmax(0, 1fr);
-    gap: clamp(20px, 3vw, 44px);
+    grid-template-columns: 64px minmax(264px, 0.34fr) minmax(0, 1fr);
+    gap: clamp(18px, 2.6vw, 40px);
   }
 
   .skill-items {
     grid-column: auto;
     margin-top: 0;
+  }
+}
+
+@media (max-width: 899px) {
+  .skill-row {
+    display: block;
+    padding-block: 10px;
+  }
+
+  .skill-num {
+    display: inline-block;
+    margin-right: 8px;
+    font-size: 1.1rem;
+    vertical-align: 0.04em;
+  }
+
+  .skill-row h3 {
+    display: inline;
+    font-size: 1.1rem;
+  }
+
+  .skill-items {
+    margin-top: 3px;
   }
 }
 
@@ -2214,7 +2237,7 @@ body.menu-open .mobile-menu {
 
   .hero-actions .btn {
     width: auto;
-    min-height: 50px;
+    min-height: 46px;
     padding-inline: 12px;
     gap: 8px;
     font-size: 0.6rem;
@@ -2288,7 +2311,7 @@ body.menu-open .mobile-menu {
   }
 
   .section-numeral {
-    font-size: 2.75rem;
+    font-size: 2.1rem;
   }
 
   .section-kicker {
@@ -2309,21 +2332,11 @@ body.menu-open .mobile-menu {
 
   .about-media {
     position: relative;
-    margin-right: 12px;
-  }
-
-  /* Bingkai offset seperti cetakan foto */
-  .about-media::after {
-    content: "";
-    position: absolute;
-    inset: 0 -12px 0 12px;
-    border-right: 1px solid rgba(100, 28, 43, 0.45);
-    border-bottom: 1px solid rgba(100, 28, 43, 0.45);
-    pointer-events: none;
+    margin-right: 0;
   }
 
   .about-lead {
-    font-size: 1.44rem;
+    font-size: 1.28rem;
   }
 
   .about-body p {
@@ -2336,7 +2349,7 @@ body.menu-open .mobile-menu {
     padding: 0 0 0 18px;
     border-top: 0;
     border-left: 2px solid var(--c-maroon);
-    font-size: 1.24rem;
+    font-size: 1.1rem;
   }
 
   .pullquote::before {
@@ -2399,27 +2412,34 @@ body.menu-open .mobile-menu {
   }
 
   /* Skills ----------------------------------------------- */
+  .skills .section-head {
+    margin-bottom: 28px;
+  }
+
   .skill-row {
-    grid-template-columns: 36px minmax(0, 1fr);
-    gap: 4px 14px;
-    padding-block: 16px;
+    display: block;
+    padding-block: 9px;
   }
 
   .skill-num {
-    font-size: 1.45rem;
+    display: inline-block;
+    margin-right: 7px;
+    font-size: 1.02rem;
+    vertical-align: 0.04em;
   }
 
   .skill-row h3 {
-    font-size: 1.16rem;
+    display: inline;
+    font-size: 1.04rem;
   }
 
   .skill-items {
-    gap: 2px 16px;
-    margin-top: 4px;
+    gap: 1px 12px;
+    margin-top: 3px;
   }
 
   .skill {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
   }
 
   .skill-icon {
@@ -2429,20 +2449,13 @@ body.menu-open .mobile-menu {
 
   /* Projects --------------------------------------------- */
   .project-grid {
-    gap: 40px;
+    gap: 34px;
   }
 
   .project-plate {
     margin-bottom: 10px;
     font-size: 0.52rem;
     letter-spacing: 0.2em;
-  }
-
-  /* Proyek unggulan keluar gutter agar terasa editorial */
-  .project-card--featured .project-media {
-    width: calc(100% + (var(--gutter) * 2));
-    margin-inline: calc(var(--gutter) * -1);
-    border-inline: 0;
   }
 
   .project-body {
@@ -2452,8 +2465,8 @@ body.menu-open .mobile-menu {
   }
 
   .project-title {
-    font-size: 1.5rem;
-    line-height: 1.18;
+    font-size: 1.3rem;
+    line-height: 1.22;
   }
 
   .project-desc {
@@ -2473,6 +2486,10 @@ body.menu-open .mobile-menu {
 
   /* Tanda panah tetap terlihat tanpa hover */
   .project-arrow {
+    right: 10px;
+    bottom: 10px;
+    width: 36px;
+    height: 36px;
     opacity: 1;
     transform: none;
   }
@@ -2514,7 +2531,7 @@ body.menu-open .mobile-menu {
 
   .contact-form {
     padding: 18px 16px 20px;
-    box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.18);
+    box-shadow: none;
   }
 
   /* Formulir lebih ringkas: nama & email sebaris, kolom pesan
@@ -2552,7 +2569,7 @@ body.menu-open .mobile-menu {
   }
 
   .form-submit {
-    min-height: 48px;
+    min-height: 46px;
     margin-top: 2px;
   }
 
@@ -2702,10 +2719,6 @@ body.menu-open .mobile-menu {
 
   .project-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .project-card:nth-child(3) {
-    margin-top: clamp(28px, 4vw, 64px);
   }
 
   .project-card--featured {

@@ -5,9 +5,8 @@
    ========================================================= */
 (function initProjects() {
   const dataNode = document.getElementById("portfolio-projects");
-  const grid = document.querySelector("[data-project-grid]");
   const dialog = document.getElementById("project-dialog");
-  if (!dataNode || !grid || !dialog) return;
+  if (!dataNode || !dialog) return;
 
   let projects = [];
   try {
@@ -110,7 +109,7 @@
     document.body.classList.add("modal-open");
   }
 
-  grid.addEventListener("click", (event) => {
+  document.addEventListener("click", (event) => {
     const trigger = event.target.closest("[data-open-project]");
     if (!trigger) return;
     const project = projects.find((item) => item.id === trigger.getAttribute("data-open-project"));

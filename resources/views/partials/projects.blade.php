@@ -1,4 +1,4 @@
-<section class="section projects" id="projects" data-section data-theme="light" aria-labelledby="projects-title">
+<section class="section projects" id="projects" data-section aria-labelledby="projects-title">
   <div class="container">
     <header class="section-head" data-reveal>
       <span class="section-numeral" aria-hidden="true">04</span>

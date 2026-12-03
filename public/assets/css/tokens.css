@@ -27,17 +27,17 @@
   --font-body: "Manrope", "Segoe UI", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  --fs-display: clamp(3.5rem, 10.4vw, 9rem);
-  --fs-section: clamp(2.4rem, 5.6vw, 5rem);
-  --fs-numeral: clamp(4.6rem, 9.4vw, 8.6rem);
-  --fs-body: clamp(0.94rem, 1vw, 1rem);
+  --fs-display: clamp(2.3rem, 7.6vw, 6.2rem);
+  --fs-section: clamp(1.9rem, 4.2vw, 3.5rem);
+  --fs-numeral: clamp(2.6rem, 5.4vw, 4.2rem);
+  --fs-body: clamp(0.95rem, 0.72vw + 0.56rem, 1rem);
   --fs-small: 0.8rem;
   --fs-label: 0.64rem;
 
   /* Layout */
-  --container: 1240px;
-  --gutter: clamp(20px, 4vw, 56px);
-  --section-y: clamp(76px, 9vw, 132px);
+  --container: 1180px;
+  --gutter: clamp(20px, 3.6vw, 52px);
+  --section-y: clamp(62px, 7.4vw, 108px);
   --nav-h: 64px;
   --frame-inset: 10px;
 

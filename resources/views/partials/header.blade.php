@@ -1,7 +1,7 @@
 <header class="site-header" data-header>
   <div class="container nav-shell">
     <a class="brand" href="#home">
-      <span class="brand-mark" aria-hidden="true">VN</span>
+      <span class="brand-mark" aria-hidden="true"><span class="brand-mark-type">VN</span></span>
       <span class="brand-text">
         <span class="brand-name">Vina Nuraini</span>
         <span class="brand-sub">Portofolio</span>
